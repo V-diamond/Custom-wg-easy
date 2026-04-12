@@ -75,7 +75,7 @@ You can also install WireGuard Easy with the [docker run command](https://wg-eas
 
 Now [setup a reverse proxy](https://wg-easy.github.io/wg-easy/latest/examples/tutorials/basic-installation/#setup-reverse-proxy) to be able to access the Web UI securely from the internet. This step is optional, just make sure to follow the guide [here](https://wg-easy.github.io/wg-easy/latest/examples/tutorials/reverse-proxyless/) if you decide not to do it.
 
-### One-Script Secure Deployment (HTTPS + Login + AmneziaWG)
+### One-Script Unified Deployment (WG-Easy + 3x-ui + HTTPS)
 
 This repository includes a production helper installer:
 
@@ -86,9 +86,18 @@ sudo bash scripts/install-wg-easy-awg.sh
 What it does:
 
 - Deploys `wg-easy` with unattended setup (`INIT_USERNAME` + `INIT_PASSWORD`).
-- Uses `INSECURE=false` and puts Caddy in front for HTTPS.
-- Enables AmneziaWG detection mode with `EXPERIMENTAL_AWG=true`.
-- Configures expiration-ready UI so you can assign config lifetime in days/date/permanent.
+- Deploys `3x-ui` in the same stack.
+- Creates a HTTPS landing page where you can choose which panel to open.
+- Uses `INSECURE=false` and places Caddy in front.
+- Installs/checks AmneziaWG module and forces AWG mode when available.
+- Keeps expiration-ready UI (days/date/permanent) in wg-easy.
+- Applies server sysctl tuning and auto-configures UFW firewall.
+
+Before running it, create DNS `A` records to your server IP for:
+
+- landing domain (example: `panel.example.com`)
+- wg-easy domain (example: `wg.panel.example.com`)
+- 3x-ui domain (example: `xui.panel.example.com`)
 
 ### AmneziaWG Kernel Module (Host)
 
@@ -100,6 +109,12 @@ And an automatic installer for Debian/Ubuntu servers:
 
 ```shell
 sudo bash scripts/install-amneziawg-kernel.sh
+```
+
+For AWG connectivity troubleshooting:
+
+```shell
+sudo bash scripts/diagnose-awg-connection.sh /opt/wg-easy-awg
 ```
 
 ### Empty Server Bootstrap
@@ -115,7 +130,7 @@ This will:
 - install base tools (`git`, `curl`);
 - clone your repository;
 - install and load the AmneziaWG kernel module;
-- run secure panel deployment (`wg-easy + Caddy + HTTPS + login/password`).
+- run unified secure deployment (`wg-easy + 3x-ui + Caddy + HTTPS + login/password`).
 
 ## Donate
 
