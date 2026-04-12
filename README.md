@@ -83,6 +83,13 @@ This repository includes a production helper installer:
 sudo bash scripts/install-wg-easy-awg.sh
 ```
 
+It now auto-configures:
+
+- server sysctl for VPN forwarding;
+- UFW firewall rules (`SSH`, `80/tcp`, `443/tcp`, `WG_UDP`);
+- Caddy in host network mode (fixes common `502` issues to 3x-ui);
+- AWG module install attempt + automatic fallback to `wg` if module is unavailable.
+
 What it does:
 
 - Deploys `wg-easy` with unattended setup (`INIT_USERNAME` + `INIT_PASSWORD`).
